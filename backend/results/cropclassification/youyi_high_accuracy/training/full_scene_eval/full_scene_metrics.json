@@ -1,0 +1,68 @@
+{
+  "full_scene_overall_accuracy": 0.9233,
+  "full_scene_mIoU": 0.7418,
+  "full_scene_class_iou": {
+    "background": 0.9034,
+    "soybean": 0.8416,
+    "rice": 0.6324,
+    "corn": 0.7514
+  },
+  "full_scene_per_class": [
+    {
+      "class_id": 1,
+      "key": "soybean",
+      "label": "大豆",
+      "iou": 0.8416,
+      "precision": 0.9127,
+      "recall": 0.9152,
+      "f1": 0.914
+    },
+    {
+      "class_id": 2,
+      "key": "rice",
+      "label": "水稻",
+      "iou": 0.6324,
+      "precision": 0.6965,
+      "recall": 0.873,
+      "f1": 0.7748
+    },
+    {
+      "class_id": 3,
+      "key": "corn",
+      "label": "玉米",
+      "iou": 0.7514,
+      "precision": 0.8436,
+      "recall": 0.873,
+      "f1": 0.858
+    }
+  ],
+  "inference_patch_size": 256,
+  "inference_patch_stride": 128,
+  "inference_tta_flips": false,
+  "confusion_matrix": [
+    [
+      14184965,
+      347457,
+      211449,
+      372517
+    ],
+    [
+      358985,
+      4288299,
+      14090,
+      24350
+    ],
+    [
+      47050,
+      8713,
+      807944,
+      61786
+    ],
+    [
+      179646,
+      53808,
+      126553,
+      2473788
+    ]
+  ]
+}

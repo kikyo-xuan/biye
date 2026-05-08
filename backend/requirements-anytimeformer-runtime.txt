@@ -1,0 +1,8 @@
+torch>=1.12,<2.6
+PyYAML>=6,<7
+tqdm>=4.64,<5
+h5py>=3.7,<4
+einops>=0.4,<1
+numpy>=1.23,<2
+tifffile<2024.2
+imagecodecs<2025

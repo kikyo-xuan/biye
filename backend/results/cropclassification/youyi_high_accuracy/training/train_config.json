@@ -1,0 +1,66 @@
+{
+  "experiment_name": "youyi_high_accuracy",
+  "device": "cpu",
+  "optimizer": {
+    "name": "AdamW"
+  },
+  "epochs": 120,
+  "batch_size": 4,
+  "learning_rate": 0.0004,
+  "weight_decay": 0.0001,
+  "patch_size": 128,
+  "patch_stride": 32,
+  "epoch_samples": 768,
+  "sampler_strategy": "weighted",
+  "loss": {
+    "name": "dice_focal",
+    "include_background": false,
+    "softmax": true,
+    "gamma": 2.0,
+    "lambda_dice": 1.0,
+    "lambda_focal": 1.0
+  },
+  "use_class_weights": true,
+  "checkpoint_monitor": "overall_accuracy",
+  "class_weight_multipliers": [
+    1.0,
+    1.0,
+    3.25,
+    1.15
+  ],
+  "scheduler": {
+    "name": "ReduceLROnPlateau",
+    "monitor": "val_overall_accuracy",
+    "mode": "max",
+    "factor": 0.5,
+    "patience": 4,
+    "min_lr": 1e-06
+  },
+  "early_stopping": {
+    "patience": 16,
+    "min_delta": 0.0003
+  },
+  "augmentation": {
+    "enabled": true,
+    "horizontal_flip": true,
+    "vertical_flip": true,
+    "random_rotate_90": true,
+    "shift_scale_rotate": true,
+    "foreground_focus_crop": true,
+    "brightness_jitter": true,
+    "gaussian_noise": true,
+    "affine_probability": 0.45,
+    "max_rotate_degrees": 10.0,
+    "max_translate_ratio": 0.06,
+    "min_scale": 0.95,
+    "max_scale": 1.05,
+    "min_foreground_crop_scale": 0.82,
+    "brightness_limit": 0.06,
+    "noise_std": 0.01
+  },
+  "random_seed": 42,
+  "class_weight_clip_min": 0.2,
+  "class_weight_clip_max": 6.0,
+  "min_foreground_fraction": 0.008,
+  "min_valid_fraction": 0.015
+}

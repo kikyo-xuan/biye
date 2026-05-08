@@ -1,0 +1,19 @@
+智慧农业遥感分析平台便携版
+
+使用方式：
+1. 解压整个压缩包到任意目录。
+2. 双击根目录的“ 一键启动平台.bat ”。
+3. 程序默认启动在 http://127.0.0.1:8000/ 。
+
+补充说明：
+- 本便携版已包含当前项目代码、前端构建结果、后端数据、模型仓库和运行环境。
+- 如果 8000 端口被占用，可在命令行里先设置环境变量 AGRIWEB_PORT，再运行 bat。
+  例如：
+  set AGRIWEB_PORT=8010
+  一键启动平台.bat
+- 如果不希望 bat 自动打开浏览器，可先设置：
+  set AGRIWEB_SKIP_BROWSER=1
+
+验收口径与默认策略（友谊数据集便携版）：
+- 作物分类：验收主指标为「整幅影像像素总体精度 OA」，辅以 mIoU；Web 任务默认推理为切块 256、滑窗步长 128（重叠）并启用翻转 TTA，与离线脚本 high_accuracy 管线一致。管理员「刷新作物模型」默认训练配置与之对齐（OA 选优、dice_focal、加权采样等）。若需提速可在任务参数中将 inference_patch_stride 设为与 inference_patch_size 相同并关闭 inference_tta_flips。
+- 哨兵时序 / AnytimeFormer：友谊 cut 四波段多时相数据需通过 scripts\build_anytimeformer_youyi_hdf.py 打成上传 zip；包内 platform_dataset_manifest.json 写明「满足本平台模型维度与流程」及「非官方 L2A 全谱物理产品」的界限，便于对标招标文件中的「平台跑通 / 功能演示」类条款。

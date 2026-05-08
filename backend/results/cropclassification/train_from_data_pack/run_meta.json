@@ -1,0 +1,10 @@
+{
+  "device": "cpu",
+  "image_path": "D:\\智慧农业遥感分析平台_便携版\\backend\\data\\customer_assets\\zhaoyuan\\肇源矢量数据-2019-标签-影像-矢量\\a\\与标签对应的影像-2019.tif",
+  "label_raw_path": "D:\\智慧农业遥感分析平台_便携版\\backend\\data\\customer_assets\\zhaoyuan\\肇源矢量数据-2019-标签-影像-矢量\\a\\大豆玉米水稻_标签.tif",
+  "label_clean_path": "D:\\智慧农业遥感分析平台_便携版\\backend\\results\\cropclassification\\train_from_data_pack\\label_classes_0_3.tif",
+  "checkpoint_path": "D:\\智慧农业遥感分析平台_便携版\\backend\\results\\cropclassification\\train_from_data_pack\\training\\best_crop_unet.pt",
+  "config_path": "D:\\智慧农业遥感分析平台_便携版\\backend\\results\\cropclassification\\train_from_data_pack\\training\\train_config.json",
+  "loss_curve_path": "D:\\智慧农业遥感分析平台_便携版\\backend\\results\\cropclassification\\train_from_data_pack\\training\\training_curve.csv",
+  "training_summary_path": "D:\\智慧农业遥感分析平台_便携版\\backend\\results\\cropclassification\\train_from_data_pack\\training\\training_summary.json"
+}

@@ -1,0 +1,17 @@
+.venv/
+venv/
+env/
+__pycache__/
+*.pyc
+*.tif
+*.tiff
+*.rar
+*.zip
+*.7z
+*.tgz
+*.gz
+*.hdf
+*.h5
+*.pkl
+data/
+backend/data/

@@ -1,0 +1,2669 @@
+{
+  "image_path": "D:\\智慧农业遥感分析平台_便携版\\backend\\data\\customer_assets\\zhaoyuan\\肇源矢量数据-2019-标签-影像-矢量\\a\\与标签对应的影像-2019.tif",
+  "label_path": "D:\\智慧农业遥感分析平台_便携版\\backend\\results\\cropclassification\\youyi_high_accuracy\\label_classes_0_3.tif",
+  "experiment_name": "youyi_high_accuracy",
+  "device": "cpu",
+  "optimizer": {
+    "name": "AdamW"
+  },
+  "epochs": 120,
+  "batch_size": 4,
+  "learning_rate": 0.0004,
+  "weight_decay": 0.0001,
+  "patch_size": 128,
+  "patch_stride": 32,
+  "epoch_samples": 768,
+  "sampler_strategy": "weighted",
+  "loss": {
+    "name": "dice_focal",
+    "include_background": false,
+    "softmax": true,
+    "gamma": 2.0,
+    "lambda_dice": 1.0,
+    "lambda_focal": 1.0
+  },
+  "use_class_weights": true,
+  "checkpoint_monitor": "overall_accuracy",
+  "class_weight_multipliers": [
+    1.0,
+    1.0,
+    3.25,
+    1.15
+  ],
+  "scheduler": {
+    "name": "ReduceLROnPlateau",
+    "monitor": "val_overall_accuracy",
+    "mode": "max",
+    "factor": 0.5,
+    "patience": 4,
+    "min_lr": 1e-06
+  },
+  "early_stopping": {
+    "patience": 16,
+    "min_delta": 0.0003
+  },
+  "augmentation": {
+    "enabled": true,
+    "horizontal_flip": true,
+    "vertical_flip": true,
+    "random_rotate_90": true,
+    "shift_scale_rotate": true,
+    "foreground_focus_crop": true,
+    "brightness_jitter": true,
+    "gaussian_noise": true,
+    "affine_probability": 0.45,
+    "max_rotate_degrees": 10.0,
+    "max_translate_ratio": 0.06,
+    "min_scale": 0.95,
+    "max_scale": 1.05,
+    "min_foreground_crop_scale": 0.82,
+    "brightness_limit": 0.06,
+    "noise_std": 0.01
+  },
+  "random_seed": 42,
+  "class_weight_clip_min": 0.2,
+  "class_weight_clip_max": 6.0,
+  "min_foreground_fraction": 0.008,
+  "min_valid_fraction": 0.015,
+  "completed_epochs": 78,
+  "stop_reason": "early_stopping",
+  "samples": 12052,
+  "total_windows": 21970,
+  "positive_windows": 12131,
+  "filtered_empty_patches": 9839,
+  "filtered_low_foreground_patches": 67,
+  "filtered_low_valid_patches": 12,
+  "candidate_windows": 12052,
+  "train_samples": 10606,
+  "val_samples": 1446,
+  "validation_ratio": 0.12,
+  "foreground_patch_threshold": 0.008,
+  "valid_patch_threshold": 0.015,
+  "class_pixel_counts": {
+    "background": 55264252,
+    "soybean": 65688904,
+    "rice": 13062873,
+    "corn": 39752675
+  },
+  "class_pixel_frequencies": {
+    "background": 0.318033,
+    "soybean": 0.378025,
+    "rice": 0.075174,
+    "corn": 0.228768
+  },
+  "class_weights": [
+    0.464242,
+    0.390568,
+    6.383132,
+    0.742199
+  ],
+  "class_weights_computed": [
+    0.464242,
+    0.390568,
+    1.964041,
+    0.645391
+  ],
+  "sampling_weight_summary": {
+    "min": 0.2027,
+    "max": 1.5846,
+    "mean": 1.0,
+    "median": 1.0911
+  },
+  "train_candidate_stats": {
+    "presence_counts": {
+      "soybean": 8431,
+      "rice": 7706,
+      "corn": 8792
+    },
+    "dominant_counts": {
+      "soybean": 6479,
+      "rice": 655,
+      "corn": 3472
+    },
+    "candidate_count": 10606
+  },
+  "val_candidate_stats": {
+    "presence_counts": {
+      "soybean": 1144,
+      "rice": 1045,
+      "corn": 1187
+    },
+    "dominant_counts": {
+      "soybean": 884,
+      "rice": 89,
+      "corn": 473
+    },
+    "candidate_count": 1446
+  },
+  "epoch_sampling_summary": [
+    {
+      "epoch": 1,
+      "presence_counts": {
+        "soybean": 624,
+        "rice": 631,
+        "corn": 673
+      },
+      "dominant_counts": {
+        "soybean": 484,
+        "rice": 51,
+        "corn": 233
+      }
+    },
+    {
+      "epoch": 2,
+      "presence_counts": {
+        "soybean": 635,
+        "rice": 629,
+        "corn": 660
+      },
+      "dominant_counts": {
+        "soybean": 473,
+        "rice": 48,
+        "corn": 247
+      }
+    },
+    {
+      "epoch": 3,
+      "presence_counts": {
+        "soybean": 641,
+        "rice": 625,
+        "corn": 667
+      },
+      "dominant_counts": {
+        "soybean": 474,
+        "rice": 59,
+        "corn": 235
+      }
+    },
+    {
+      "epoch": 4,
+      "presence_counts": {
+        "soybean": 628,
+        "rice": 631,
+        "corn": 666
+      },
+      "dominant_counts": {
+        "soybean": 474,
+        "rice": 60,
+        "corn": 234
+      }
+    },
+    {
+      "epoch": 5,
+      "presence_counts": {
+        "soybean": 622,
+        "rice": 633,
+        "corn": 670
+      },
+      "dominant_counts": {
+        "soybean": 470,
+        "rice": 53,
+        "corn": 245
+      }
+    },
+    {
+      "epoch": 6,
+      "presence_counts": {
+        "soybean": 619,
+        "rice": 618,
+        "corn": 665
+      },
+      "dominant_counts": {
+        "soybean": 452,
+        "rice": 77,
+        "corn": 239
+      }
+    },
+    {
+      "epoch": 7,
+      "presence_counts": {
+        "soybean": 641,
+        "rice": 643,
+        "corn": 658
+      },
+      "dominant_counts": {
+        "soybean": 483,
+        "rice": 59,
+        "corn": 226
+      }
+    },
+    {
+      "epoch": 8,
+      "presence_counts": {
+        "soybean": 620,
+        "rice": 639,
+        "corn": 677
+      },
+      "dominant_counts": {
+        "soybean": 463,
+        "rice": 47,
+        "corn": 258
+      }
+    },
+    {
+      "epoch": 9,
+      "presence_counts": {
+        "soybean": 625,
+        "rice": 646,
+        "corn": 677
+      },
+      "dominant_counts": {
+        "soybean": 471,
+        "rice": 55,
+        "corn": 242
+      }
+    },
+    {
+      "epoch": 10,
+      "presence_counts": {
+        "soybean": 628,
+        "rice": 639,
+        "corn": 684
+      },
+      "dominant_counts": {
+        "soybean": 479,
+        "rice": 35,
+        "corn": 254
+      }
+    },
+    {
+      "epoch": 11,
+      "presence_counts": {
+        "soybean": 630,
+        "rice": 624,
+        "corn": 656
+      },
+      "dominant_counts": {
+        "soybean": 479,
+        "rice": 53,
+        "corn": 236
+      }
+    },
+    {
+      "epoch": 12,
+      "presence_counts": {
+        "soybean": 629,
+        "rice": 645,
+        "corn": 680
+      },
+      "dominant_counts": {
+        "soybean": 470,
+        "rice": 58,
+        "corn": 240
+      }
+    },
+    {
+      "epoch": 13,
+      "presence_counts": {
+        "soybean": 625,
+        "rice": 634,
+        "corn": 657
+      },
+      "dominant_counts": {
+        "soybean": 468,
+        "rice": 69,
+        "corn": 231
+      }
+    },
+    {
+      "epoch": 14,
+      "presence_counts": {
+        "soybean": 630,
+        "rice": 617,
+        "corn": 660
+      },
+      "dominant_counts": {
+        "soybean": 486,
+        "rice": 59,
+        "corn": 223
+      }
+    },
+    {
+      "epoch": 15,
+      "presence_counts": {
+        "soybean": 630,
+        "rice": 639,
+        "corn": 651
+      },
+      "dominant_counts": {
+        "soybean": 473,
+        "rice": 53,
+        "corn": 242
+      }
+    },
+    {
+      "epoch": 16,
+      "presence_counts": {
+        "soybean": 634,
+        "rice": 634,
+        "corn": 666
+      },
+      "dominant_counts": {
+        "soybean": 482,
+        "rice": 55,
+        "corn": 231
+      }
+    },
+    {
+      "epoch": 17,
+      "presence_counts": {
+        "soybean": 636,
+        "rice": 636,
+        "corn": 645
+      },
+      "dominant_counts": {
+        "soybean": 498,
+        "rice": 47,
+        "corn": 223
+      }
+    },
+    {
+      "epoch": 18,
+      "presence_counts": {
+        "soybean": 640,
+        "rice": 645,
+        "corn": 640
+      },
+      "dominant_counts": {
+        "soybean": 486,
+        "rice": 47,
+        "corn": 235
+      }
+    },
+    {
+      "epoch": 19,
+      "presence_counts": {
+        "soybean": 629,
+        "rice": 638,
+        "corn": 669
+      },
+      "dominant_counts": {
+        "soybean": 474,
+        "rice": 53,
+        "corn": 241
+      }
+    },
+    {
+      "epoch": 20,
+      "presence_counts": {
+        "soybean": 645,
+        "rice": 644,
+        "corn": 669
+      },
+      "dominant_counts": {
+        "soybean": 485,
+        "rice": 53,
+        "corn": 230
+      }
+    },
+    {
+      "epoch": 21,
+      "presence_counts": {
+        "soybean": 613,
+        "rice": 625,
+        "corn": 670
+      },
+      "dominant_counts": {
+        "soybean": 467,
+        "rice": 48,
+        "corn": 253
+      }
+    },
+    {
+      "epoch": 22,
+      "presence_counts": {
+        "soybean": 632,
+        "rice": 649,
+        "corn": 673
+      },
+      "dominant_counts": {
+        "soybean": 476,
+        "rice": 49,
+        "corn": 243
+      }
+    },
+    {
+      "epoch": 23,
+      "presence_counts": {
+        "soybean": 631,
+        "rice": 621,
+        "corn": 674
+      },
+      "dominant_counts": {
+        "soybean": 483,
+        "rice": 40,
+        "corn": 245
+      }
+    },
+    {
+      "epoch": 24,
+      "presence_counts": {
+        "soybean": 618,
+        "rice": 638,
+        "corn": 664
+      },
+      "dominant_counts": {
+        "soybean": 451,
+        "rice": 71,
+        "corn": 246
+      }
+    },
+    {
+      "epoch": 25,
+      "presence_counts": {
+        "soybean": 627,
+        "rice": 655,
+        "corn": 651
+      },
+      "dominant_counts": {
+        "soybean": 487,
+        "rice": 54,
+        "corn": 227
+      }
+    },
+    {
+      "epoch": 26,
+      "presence_counts": {
+        "soybean": 635,
+        "rice": 643,
+        "corn": 679
+      },
+      "dominant_counts": {
+        "soybean": 468,
+        "rice": 65,
+        "corn": 235
+      }
+    },
+    {
+      "epoch": 27,
+      "presence_counts": {
+        "soybean": 630,
+        "rice": 636,
+        "corn": 669
+      },
+      "dominant_counts": {
+        "soybean": 470,
+        "rice": 73,
+        "corn": 225
+      }
+    },
+    {
+      "epoch": 28,
+      "presence_counts": {
+        "soybean": 641,
+        "rice": 642,
+        "corn": 648
+      },
+      "dominant_counts": {
+        "soybean": 494,
+        "rice": 38,
+        "corn": 236
+      }
+    },
+    {
+      "epoch": 29,
+      "presence_counts": {
+        "soybean": 627,
+        "rice": 645,
+        "corn": 669
+      },
+      "dominant_counts": {
+        "soybean": 486,
+        "rice": 52,
+        "corn": 230
+      }
+    },
+    {
+      "epoch": 30,
+      "presence_counts": {
+        "soybean": 623,
+        "rice": 645,
+        "corn": 656
+      },
+      "dominant_counts": {
+        "soybean": 480,
+        "rice": 65,
+        "corn": 223
+      }
+    },
+    {
+      "epoch": 31,
+      "presence_counts": {
+        "soybean": 631,
+        "rice": 634,
+        "corn": 659
+      },
+      "dominant_counts": {
+        "soybean": 471,
+        "rice": 59,
+        "corn": 238
+      }
+    },
+    {
+      "epoch": 32,
+      "presence_counts": {
+        "soybean": 638,
+        "rice": 626,
+        "corn": 684
+      },
+      "dominant_counts": {
+        "soybean": 475,
+        "rice": 36,
+        "corn": 257
+      }
+    },
+    {
+      "epoch": 33,
+      "presence_counts": {
+        "soybean": 629,
+        "rice": 640,
+        "corn": 668
+      },
+      "dominant_counts": {
+        "soybean": 457,
+        "rice": 61,
+        "corn": 250
+      }
+    },
+    {
+      "epoch": 34,
+      "presence_counts": {
+        "soybean": 639,
+        "rice": 651,
+        "corn": 655
+      },
+      "dominant_counts": {
+        "soybean": 487,
+        "rice": 57,
+        "corn": 224
+      }
+    },
+    {
+      "epoch": 35,
+      "presence_counts": {
+        "soybean": 633,
+        "rice": 620,
+        "corn": 686
+      },
+      "dominant_counts": {
+        "soybean": 483,
+        "rice": 52,
+        "corn": 233
+      }
+    },
+    {
+      "epoch": 36,
+      "presence_counts": {
+        "soybean": 627,
+        "rice": 644,
+        "corn": 660
+      },
+      "dominant_counts": {
+        "soybean": 458,
+        "rice": 55,
+        "corn": 255
+      }
+    },
+    {
+      "epoch": 37,
+      "presence_counts": {
+        "soybean": 621,
+        "rice": 659,
+        "corn": 659
+      },
+      "dominant_counts": {
+        "soybean": 473,
+        "rice": 59,
+        "corn": 236
+      }
+    },
+    {
+      "epoch": 38,
+      "presence_counts": {
+        "soybean": 625,
+        "rice": 652,
+        "corn": 675
+      },
+      "dominant_counts": {
+        "soybean": 478,
+        "rice": 54,
+        "corn": 236
+      }
+    },
+    {
+      "epoch": 39,
+      "presence_counts": {
+        "soybean": 648,
+        "rice": 651,
+        "corn": 661
+      },
+      "dominant_counts": {
+        "soybean": 479,
+        "rice": 55,
+        "corn": 234
+      }
+    },
+    {
+      "epoch": 40,
+      "presence_counts": {
+        "soybean": 631,
+        "rice": 653,
+        "corn": 653
+      },
+      "dominant_counts": {
+        "soybean": 487,
+        "rice": 49,
+        "corn": 232
+      }
+    },
+    {
+      "epoch": 41,
+      "presence_counts": {
+        "soybean": 629,
+        "rice": 632,
+        "corn": 674
+      },
+      "dominant_counts": {
+        "soybean": 469,
+        "rice": 48,
+        "corn": 251
+      }
+    },
+    {
+      "epoch": 42,
+      "presence_counts": {
+        "soybean": 627,
+        "rice": 640,
+        "corn": 669
+      },
+      "dominant_counts": {
+        "soybean": 478,
+        "rice": 59,
+        "corn": 231
+      }
+    },
+    {
+      "epoch": 43,
+      "presence_counts": {
+        "soybean": 625,
+        "rice": 628,
+        "corn": 659
+      },
+      "dominant_counts": {
+        "soybean": 474,
+        "rice": 49,
+        "corn": 245
+      }
+    },
+    {
+      "epoch": 44,
+      "presence_counts": {
+        "soybean": 618,
+        "rice": 633,
+        "corn": 677
+      },
+      "dominant_counts": {
+        "soybean": 467,
+        "rice": 65,
+        "corn": 236
+      }
+    },
+    {
+      "epoch": 45,
+      "presence_counts": {
+        "soybean": 631,
+        "rice": 643,
+        "corn": 681
+      },
+      "dominant_counts": {
+        "soybean": 474,
+        "rice": 56,
+        "corn": 238
+      }
+    },
+    {
+      "epoch": 46,
+      "presence_counts": {
+        "soybean": 631,
+        "rice": 646,
+        "corn": 678
+      },
+      "dominant_counts": {
+        "soybean": 486,
+        "rice": 50,
+        "corn": 232
+      }
+    },
+    {
+      "epoch": 47,
+      "presence_counts": {
+        "soybean": 635,
+        "rice": 627,
+        "corn": 655
+      },
+      "dominant_counts": {
+        "soybean": 475,
+        "rice": 62,
+        "corn": 231
+      }
+    },
+    {
+      "epoch": 48,
+      "presence_counts": {
+        "soybean": 620,
+        "rice": 628,
+        "corn": 672
+      },
+      "dominant_counts": {
+        "soybean": 471,
+        "rice": 53,
+        "corn": 244
+      }
+    },
+    {
+      "epoch": 49,
+      "presence_counts": {
+        "soybean": 615,
+        "rice": 626,
+        "corn": 673
+      },
+      "dominant_counts": {
+        "soybean": 446,
+        "rice": 67,
+        "corn": 255
+      }
+    },
+    {
+      "epoch": 50,
+      "presence_counts": {
+        "soybean": 634,
+        "rice": 638,
+        "corn": 670
+      },
+      "dominant_counts": {
+        "soybean": 489,
+        "rice": 49,
+        "corn": 230
+      }
+    },
+    {
+      "epoch": 51,
+      "presence_counts": {
+        "soybean": 644,
+        "rice": 633,
+        "corn": 669
+      },
+      "dominant_counts": {
+        "soybean": 498,
+        "rice": 48,
+        "corn": 222
+      }
+    },
+    {
+      "epoch": 52,
+      "presence_counts": {
+        "soybean": 645,
+        "rice": 634,
+        "corn": 674
+      },
+      "dominant_counts": {
+        "soybean": 465,
+        "rice": 59,
+        "corn": 244
+      }
+    },
+    {
+      "epoch": 53,
+      "presence_counts": {
+        "soybean": 628,
+        "rice": 642,
+        "corn": 650
+      },
+      "dominant_counts": {
+        "soybean": 471,
+        "rice": 62,
+        "corn": 235
+      }
+    },
+    {
+      "epoch": 54,
+      "presence_counts": {
+        "soybean": 644,
+        "rice": 653,
+        "corn": 650
+      },
+      "dominant_counts": {
+        "soybean": 470,
+        "rice": 55,
+        "corn": 243
+      }
+    },
+    {
+      "epoch": 55,
+      "presence_counts": {
+        "soybean": 639,
+        "rice": 638,
+        "corn": 652
+      },
+      "dominant_counts": {
+        "soybean": 488,
+        "rice": 58,
+        "corn": 222
+      }
+    },
+    {
+      "epoch": 56,
+      "presence_counts": {
+        "soybean": 628,
+        "rice": 633,
+        "corn": 659
+      },
+      "dominant_counts": {
+        "soybean": 472,
+        "rice": 53,
+        "corn": 243
+      }
+    },
+    {
+      "epoch": 57,
+      "presence_counts": {
+        "soybean": 624,
+        "rice": 640,
+        "corn": 672
+      },
+      "dominant_counts": {
+        "soybean": 470,
+        "rice": 49,
+        "corn": 249
+      }
+    },
+    {
+      "epoch": 58,
+      "presence_counts": {
+        "soybean": 639,
+        "rice": 651,
+        "corn": 661
+      },
+      "dominant_counts": {
+        "soybean": 490,
+        "rice": 53,
+        "corn": 225
+      }
+    },
+    {
+      "epoch": 59,
+      "presence_counts": {
+        "soybean": 628,
+        "rice": 652,
+        "corn": 672
+      },
+      "dominant_counts": {
+        "soybean": 470,
+        "rice": 55,
+        "corn": 243
+      }
+    },
+    {
+      "epoch": 60,
+      "presence_counts": {
+        "soybean": 641,
+        "rice": 633,
+        "corn": 649
+      },
+      "dominant_counts": {
+        "soybean": 488,
+        "rice": 48,
+        "corn": 232
+      }
+    },
+    {
+      "epoch": 61,
+      "presence_counts": {
+        "soybean": 643,
+        "rice": 646,
+        "corn": 677
+      },
+      "dominant_counts": {
+        "soybean": 486,
+        "rice": 60,
+        "corn": 222
+      }
+    },
+    {
+      "epoch": 62,
+      "presence_counts": {
+        "soybean": 630,
+        "rice": 629,
+        "corn": 670
+      },
+      "dominant_counts": {
+        "soybean": 487,
+        "rice": 56,
+        "corn": 225
+      }
+    },
+    {
+      "epoch": 63,
+      "presence_counts": {
+        "soybean": 616,
+        "rice": 625,
+        "corn": 662
+      },
+      "dominant_counts": {
+        "soybean": 471,
+        "rice": 64,
+        "corn": 233
+      }
+    },
+    {
+      "epoch": 64,
+      "presence_counts": {
+        "soybean": 636,
+        "rice": 629,
+        "corn": 662
+      },
+      "dominant_counts": {
+        "soybean": 488,
+        "rice": 58,
+        "corn": 222
+      }
+    },
+    {
+      "epoch": 65,
+      "presence_counts": {
+        "soybean": 614,
+        "rice": 644,
+        "corn": 675
+      },
+      "dominant_counts": {
+        "soybean": 451,
+        "rice": 65,
+        "corn": 252
+      }
+    },
+    {
+      "epoch": 66,
+      "presence_counts": {
+        "soybean": 626,
+        "rice": 635,
+        "corn": 646
+      },
+      "dominant_counts": {
+        "soybean": 464,
+        "rice": 54,
+        "corn": 250
+      }
+    },
+    {
+      "epoch": 67,
+      "presence_counts": {
+        "soybean": 624,
+        "rice": 641,
+        "corn": 653
+      },
+      "dominant_counts": {
+        "soybean": 478,
+        "rice": 47,
+        "corn": 243
+      }
+    },
+    {
+      "epoch": 68,
+      "presence_counts": {
+        "soybean": 637,
+        "rice": 641,
+        "corn": 657
+      },
+      "dominant_counts": {
+        "soybean": 490,
+        "rice": 50,
+        "corn": 228
+      }
+    },
+    {
+      "epoch": 69,
+      "presence_counts": {
+        "soybean": 630,
+        "rice": 631,
+        "corn": 659
+      },
+      "dominant_counts": {
+        "soybean": 475,
+        "rice": 61,
+        "corn": 232
+      }
+    },
+    {
+      "epoch": 70,
+      "presence_counts": {
+        "soybean": 620,
+        "rice": 627,
+        "corn": 657
+      },
+      "dominant_counts": {
+        "soybean": 472,
+        "rice": 46,
+        "corn": 250
+      }
+    },
+    {
+      "epoch": 71,
+      "presence_counts": {
+        "soybean": 624,
+        "rice": 605,
+        "corn": 655
+      },
+      "dominant_counts": {
+        "soybean": 487,
+        "rice": 44,
+        "corn": 237
+      }
+    },
+    {
+      "epoch": 72,
+      "presence_counts": {
+        "soybean": 609,
+        "rice": 644,
+        "corn": 669
+      },
+      "dominant_counts": {
+        "soybean": 453,
+        "rice": 59,
+        "corn": 256
+      }
+    },
+    {
+      "epoch": 73,
+      "presence_counts": {
+        "soybean": 630,
+        "rice": 619,
+        "corn": 665
+      },
+      "dominant_counts": {
+        "soybean": 474,
+        "rice": 62,
+        "corn": 232
+      }
+    },
+    {
+      "epoch": 74,
+      "presence_counts": {
+        "soybean": 617,
+        "rice": 634,
+        "corn": 663
+      },
+      "dominant_counts": {
+        "soybean": 460,
+        "rice": 66,
+        "corn": 242
+      }
+    },
+    {
+      "epoch": 75,
+      "presence_counts": {
+        "soybean": 622,
+        "rice": 652,
+        "corn": 659
+      },
+      "dominant_counts": {
+        "soybean": 466,
+        "rice": 63,
+        "corn": 239
+      }
+    },
+    {
+      "epoch": 76,
+      "presence_counts": {
+        "soybean": 642,
+        "rice": 632,
+        "corn": 651
+      },
+      "dominant_counts": {
+        "soybean": 493,
+        "rice": 53,
+        "corn": 222
+      }
+    },
+    {
+      "epoch": 77,
+      "presence_counts": {
+        "soybean": 622,
+        "rice": 651,
+        "corn": 663
+      },
+      "dominant_counts": {
+        "soybean": 477,
+        "rice": 52,
+        "corn": 239
+      }
+    },
+    {
+      "epoch": 78,
+      "presence_counts": {
+        "soybean": 619,
+        "rice": 646,
+        "corn": 664
+      },
+      "dominant_counts": {
+        "soybean": 460,
+        "rice": 57,
+        "corn": 251
+      }
+    }
+  ],
+  "history": [
+    {
+      "epoch": 1,
+      "learning_rate": 0.0004,
+      "train_loss": 1.301802,
+      "val_loss": 1.175604,
+      "val_overall_accuracy": 0.2926,
+      "val_mIoU": 0.1396,
+      "val_iou_background": 0.2157,
+      "val_iou_soybean": 0.1406,
+      "val_iou_rice": 0.24,
+      "val_iou_corn": 0.0383,
+      "sampled_presence_soybean": 624,
+      "sampled_presence_rice": 631,
+      "sampled_presence_corn": 673,
+      "sampled_dominant_soybean": 484,
+      "sampled_dominant_rice": 51,
+      "sampled_dominant_corn": 233
+    },
+    {
+      "epoch": 2,
+      "learning_rate": 0.0004,
+      "train_loss": 1.140906,
+      "val_loss": 1.168895,
+      "val_overall_accuracy": 0.4089,
+      "val_mIoU": 0.2483,
+      "val_iou_background": 0.1812,
+      "val_iou_soybean": 0.4407,
+      "val_iou_rice": 0.2028,
+      "val_iou_corn": 0.1013,
+      "sampled_presence_soybean": 635,
+      "sampled_presence_rice": 629,
+      "sampled_presence_corn": 660,
+      "sampled_dominant_soybean": 473,
+      "sampled_dominant_rice": 48,
+      "sampled_dominant_corn": 247
+    },
+    {
+      "epoch": 3,
+      "learning_rate": 0.0004,
+      "train_loss": 1.062601,
+      "val_loss": 1.096626,
+      "val_overall_accuracy": 0.4364,
+      "val_mIoU": 0.3305,
+      "val_iou_background": 0.0177,
+      "val_iou_soybean": 0.4809,
+      "val_iou_rice": 0.2898,
+      "val_iou_corn": 0.2207,
+      "sampled_presence_soybean": 641,
+      "sampled_presence_rice": 625,
+      "sampled_presence_corn": 667,
+      "sampled_dominant_soybean": 474,
+      "sampled_dominant_rice": 59,
+      "sampled_dominant_corn": 235
+    },
+    {
+      "epoch": 4,
+      "learning_rate": 0.0004,
+      "train_loss": 1.005075,
+      "val_loss": 0.995076,
+      "val_overall_accuracy": 0.6858,
+      "val_mIoU": 0.5052,
+      "val_iou_background": 0.4806,
+      "val_iou_soybean": 0.642,
+      "val_iou_rice": 0.4698,
+      "val_iou_corn": 0.4039,
+      "sampled_presence_soybean": 628,
+      "sampled_presence_rice": 631,
+      "sampled_presence_corn": 666,
+      "sampled_dominant_soybean": 474,
+      "sampled_dominant_rice": 60,
+      "sampled_dominant_corn": 234
+    },
+    {
+      "epoch": 5,
+      "learning_rate": 0.0004,
+      "train_loss": 0.975137,
+      "val_loss": 0.949225,
+      "val_overall_accuracy": 0.6863,
+      "val_mIoU": 0.5063,
+      "val_iou_background": 0.4556,
+      "val_iou_soybean": 0.6371,
+      "val_iou_rice": 0.4677,
+      "val_iou_corn": 0.4143,
+      "sampled_presence_soybean": 622,
+      "sampled_presence_rice": 633,
+      "sampled_presence_corn": 670,
+      "sampled_dominant_soybean": 470,
+      "sampled_dominant_rice": 53,
+      "sampled_dominant_corn": 245
+    },
+    {
+      "epoch": 6,
+      "learning_rate": 0.0004,
+      "train_loss": 0.964811,
+      "val_loss": 0.934939,
+      "val_overall_accuracy": 0.6766,
+      "val_mIoU": 0.4733,
+      "val_iou_background": 0.497,
+      "val_iou_soybean": 0.6538,
+      "val_iou_rice": 0.4011,
+      "val_iou_corn": 0.3649,
+      "sampled_presence_soybean": 619,
+      "sampled_presence_rice": 618,
+      "sampled_presence_corn": 665,
+      "sampled_dominant_soybean": 452,
+      "sampled_dominant_rice": 77,
+      "sampled_dominant_corn": 239
+    },
+    {
+      "epoch": 7,
+      "learning_rate": 0.0004,
+      "train_loss": 0.915794,
+      "val_loss": 0.907337,
+      "val_overall_accuracy": 0.6815,
+      "val_mIoU": 0.4891,
+      "val_iou_background": 0.504,
+      "val_iou_soybean": 0.6422,
+      "val_iou_rice": 0.4299,
+      "val_iou_corn": 0.3953,
+      "sampled_presence_soybean": 641,
+      "sampled_presence_rice": 643,
+      "sampled_presence_corn": 658,
+      "sampled_dominant_soybean": 483,
+      "sampled_dominant_rice": 59,
+      "sampled_dominant_corn": 226
+    },
+    {
+      "epoch": 8,
+      "learning_rate": 0.0004,
+      "train_loss": 0.986395,
+      "val_loss": 0.964691,
+      "val_overall_accuracy": 0.6484,
+      "val_mIoU": 0.4395,
+      "val_iou_background": 0.5142,
+      "val_iou_soybean": 0.6106,
+      "val_iou_rice": 0.3511,
+      "val_iou_corn": 0.3566,
+      "sampled_presence_soybean": 620,
+      "sampled_presence_rice": 639,
+      "sampled_presence_corn": 677,
+      "sampled_dominant_soybean": 463,
+      "sampled_dominant_rice": 47,
+      "sampled_dominant_corn": 258
+    },
+    {
+      "epoch": 9,
+      "learning_rate": 0.0004,
+      "train_loss": 0.957468,
+      "val_loss": 0.940351,
+      "val_overall_accuracy": 0.6707,
+      "val_mIoU": 0.4463,
+      "val_iou_background": 0.5173,
+      "val_iou_soybean": 0.6639,
+      "val_iou_rice": 0.3338,
+      "val_iou_corn": 0.3412,
+      "sampled_presence_soybean": 625,
+      "sampled_presence_rice": 646,
+      "sampled_presence_corn": 677,
+      "sampled_dominant_soybean": 471,
+      "sampled_dominant_rice": 55,
+      "sampled_dominant_corn": 242
+    },
+    {
+      "epoch": 10,
+      "learning_rate": 0.0004,
+      "train_loss": 0.921568,
+      "val_loss": 0.878849,
+      "val_overall_accuracy": 0.7033,
+      "val_mIoU": 0.5228,
+      "val_iou_background": 0.5504,
+      "val_iou_soybean": 0.6294,
+      "val_iou_rice": 0.5001,
+      "val_iou_corn": 0.4389,
+      "sampled_presence_soybean": 628,
+      "sampled_presence_rice": 639,
+      "sampled_presence_corn": 684,
+      "sampled_dominant_soybean": 479,
+      "sampled_dominant_rice": 35,
+      "sampled_dominant_corn": 254
+    },
+    {
+      "epoch": 11,
+      "learning_rate": 0.0004,
+      "train_loss": 0.890895,
+      "val_loss": 0.868422,
+      "val_overall_accuracy": 0.7165,
+      "val_mIoU": 0.5328,
+      "val_iou_background": 0.5291,
+      "val_iou_soybean": 0.6687,
+      "val_iou_rice": 0.4852,
+      "val_iou_corn": 0.4446,
+      "sampled_presence_soybean": 630,
+      "sampled_presence_rice": 624,
+      "sampled_presence_corn": 656,
+      "sampled_dominant_soybean": 479,
+      "sampled_dominant_rice": 53,
+      "sampled_dominant_corn": 236
+    },
+    {
+      "epoch": 12,
+      "learning_rate": 0.0004,
+      "train_loss": 0.879124,
+      "val_loss": 0.877049,
+      "val_overall_accuracy": 0.7092,
+      "val_mIoU": 0.515,
+      "val_iou_background": 0.5408,
+      "val_iou_soybean": 0.6646,
+      "val_iou_rice": 0.4376,
+      "val_iou_corn": 0.4427,
+      "sampled_presence_soybean": 629,
+      "sampled_presence_rice": 645,
+      "sampled_presence_corn": 680,
+      "sampled_dominant_soybean": 470,
+      "sampled_dominant_rice": 58,
+      "sampled_dominant_corn": 240
+    },
+    {
+      "epoch": 13,
+      "learning_rate": 0.0004,
+      "train_loss": 0.872189,
+      "val_loss": 0.860758,
+      "val_overall_accuracy": 0.7186,
+      "val_mIoU": 0.5422,
+      "val_iou_background": 0.5656,
+      "val_iou_soybean": 0.6466,
+      "val_iou_rice": 0.5058,
+      "val_iou_corn": 0.4742,
+      "sampled_presence_soybean": 625,
+      "sampled_presence_rice": 634,
+      "sampled_presence_corn": 657,
+      "sampled_dominant_soybean": 468,
+      "sampled_dominant_rice": 69,
+      "sampled_dominant_corn": 231
+    },
+    {
+      "epoch": 14,
+      "learning_rate": 0.0004,
+      "train_loss": 0.853817,
+      "val_loss": 0.847118,
+      "val_overall_accuracy": 0.7236,
+      "val_mIoU": 0.5327,
+      "val_iou_background": 0.5579,
+      "val_iou_soybean": 0.6811,
+      "val_iou_rice": 0.4335,
+      "val_iou_corn": 0.4835,
+      "sampled_presence_soybean": 630,
+      "sampled_presence_rice": 617,
+      "sampled_presence_corn": 660,
+      "sampled_dominant_soybean": 486,
+      "sampled_dominant_rice": 59,
+      "sampled_dominant_corn": 223
+    },
+    {
+      "epoch": 15,
+      "learning_rate": 0.0004,
+      "train_loss": 0.875053,
+      "val_loss": 0.87903,
+      "val_overall_accuracy": 0.7401,
+      "val_mIoU": 0.558,
+      "val_iou_background": 0.5739,
+      "val_iou_soybean": 0.6707,
+      "val_iou_rice": 0.5402,
+      "val_iou_corn": 0.4631,
+      "sampled_presence_soybean": 630,
+      "sampled_presence_rice": 639,
+      "sampled_presence_corn": 651,
+      "sampled_dominant_soybean": 473,
+      "sampled_dominant_rice": 53,
+      "sampled_dominant_corn": 242
+    },
+    {
+      "epoch": 16,
+      "learning_rate": 0.0004,
+      "train_loss": 0.865445,
+      "val_loss": 0.822791,
+      "val_overall_accuracy": 0.7429,
+      "val_mIoU": 0.5642,
+      "val_iou_background": 0.5595,
+      "val_iou_soybean": 0.6988,
+      "val_iou_rice": 0.486,
+      "val_iou_corn": 0.5077,
+      "sampled_presence_soybean": 634,
+      "sampled_presence_rice": 634,
+      "sampled_presence_corn": 666,
+      "sampled_dominant_soybean": 482,
+      "sampled_dominant_rice": 55,
+      "sampled_dominant_corn": 231
+    },
+    {
+      "epoch": 17,
+      "learning_rate": 0.0004,
+      "train_loss": 0.849705,
+      "val_loss": 0.935052,
+      "val_overall_accuracy": 0.6647,
+      "val_mIoU": 0.4364,
+      "val_iou_background": 0.5873,
+      "val_iou_soybean": 0.5996,
+      "val_iou_rice": 0.3275,
+      "val_iou_corn": 0.3819,
+      "sampled_presence_soybean": 636,
+      "sampled_presence_rice": 636,
+      "sampled_presence_corn": 645,
+      "sampled_dominant_soybean": 498,
+      "sampled_dominant_rice": 47,
+      "sampled_dominant_corn": 223
+    },
+    {
+      "epoch": 18,
+      "learning_rate": 0.0004,
+      "train_loss": 0.846214,
+      "val_loss": 0.848406,
+      "val_overall_accuracy": 0.7368,
+      "val_mIoU": 0.5462,
+      "val_iou_background": 0.5727,
+      "val_iou_soybean": 0.6944,
+      "val_iou_rice": 0.4284,
+      "val_iou_corn": 0.5158,
+      "sampled_presence_soybean": 640,
+      "sampled_presence_rice": 645,
+      "sampled_presence_corn": 640,
+      "sampled_dominant_soybean": 486,
+      "sampled_dominant_rice": 47,
+      "sampled_dominant_corn": 235
+    },
+    {
+      "epoch": 19,
+      "learning_rate": 0.0004,
+      "train_loss": 0.834368,
+      "val_loss": 0.819268,
+      "val_overall_accuracy": 0.7426,
+      "val_mIoU": 0.5681,
+      "val_iou_background": 0.5627,
+      "val_iou_soybean": 0.6875,
+      "val_iou_rice": 0.4733,
+      "val_iou_corn": 0.5435,
+      "sampled_presence_soybean": 629,
+      "sampled_presence_rice": 638,
+      "sampled_presence_corn": 669,
+      "sampled_dominant_soybean": 474,
+      "sampled_dominant_rice": 53,
+      "sampled_dominant_corn": 241
+    },
+    {
+      "epoch": 20,
+      "learning_rate": 0.0004,
+      "train_loss": 0.808734,
+      "val_loss": 0.80501,
+      "val_overall_accuracy": 0.7605,
+      "val_mIoU": 0.5797,
+      "val_iou_background": 0.5961,
+      "val_iou_soybean": 0.7109,
+      "val_iou_rice": 0.4709,
+      "val_iou_corn": 0.5574,
+      "sampled_presence_soybean": 645,
+      "sampled_presence_rice": 644,
+      "sampled_presence_corn": 669,
+      "sampled_dominant_soybean": 485,
+      "sampled_dominant_rice": 53,
+      "sampled_dominant_corn": 230
+    },
+    {
+      "epoch": 21,
+      "learning_rate": 0.0004,
+      "train_loss": 0.848592,
+      "val_loss": 0.815294,
+      "val_overall_accuracy": 0.7615,
+      "val_mIoU": 0.5775,
+      "val_iou_background": 0.6037,
+      "val_iou_soybean": 0.715,
+      "val_iou_rice": 0.4755,
+      "val_iou_corn": 0.542,
+      "sampled_presence_soybean": 613,
+      "sampled_presence_rice": 625,
+      "sampled_presence_corn": 670,
+      "sampled_dominant_soybean": 467,
+      "sampled_dominant_rice": 48,
+      "sampled_dominant_corn": 253
+    },
+    {
+      "epoch": 22,
+      "learning_rate": 0.0004,
+      "train_loss": 0.807594,
+      "val_loss": 0.848227,
+      "val_overall_accuracy": 0.7209,
+      "val_mIoU": 0.5124,
+      "val_iou_background": 0.5986,
+      "val_iou_soybean": 0.6709,
+      "val_iou_rice": 0.3829,
+      "val_iou_corn": 0.4835,
+      "sampled_presence_soybean": 632,
+      "sampled_presence_rice": 649,
+      "sampled_presence_corn": 673,
+      "sampled_dominant_soybean": 476,
+      "sampled_dominant_rice": 49,
+      "sampled_dominant_corn": 243
+    },
+    {
+      "epoch": 23,
+      "learning_rate": 0.0004,
+      "train_loss": 0.797028,
+      "val_loss": 0.770518,
+      "val_overall_accuracy": 0.7921,
+      "val_mIoU": 0.6379,
+      "val_iou_background": 0.6232,
+      "val_iou_soybean": 0.7327,
+      "val_iou_rice": 0.5934,
+      "val_iou_corn": 0.5877,
+      "sampled_presence_soybean": 631,
+      "sampled_presence_rice": 621,
+      "sampled_presence_corn": 674,
+      "sampled_dominant_soybean": 483,
+      "sampled_dominant_rice": 40,
+      "sampled_dominant_corn": 245
+    },
+    {
+      "epoch": 24,
+      "learning_rate": 0.0004,
+      "train_loss": 0.799587,
+      "val_loss": 0.754846,
+      "val_overall_accuracy": 0.7985,
+      "val_mIoU": 0.6379,
+      "val_iou_background": 0.6232,
+      "val_iou_soybean": 0.7586,
+      "val_iou_rice": 0.5229,
+      "val_iou_corn": 0.6321,
+      "sampled_presence_soybean": 618,
+      "sampled_presence_rice": 638,
+      "sampled_presence_corn": 664,
+      "sampled_dominant_soybean": 451,
+      "sampled_dominant_rice": 71,
+      "sampled_dominant_corn": 246
+    },
+    {
+      "epoch": 25,
+      "learning_rate": 0.0004,
+      "train_loss": 0.776747,
+      "val_loss": 0.752449,
+      "val_overall_accuracy": 0.8012,
+      "val_mIoU": 0.6441,
+      "val_iou_background": 0.6374,
+      "val_iou_soybean": 0.7493,
+      "val_iou_rice": 0.5511,
+      "val_iou_corn": 0.6319,
+      "sampled_presence_soybean": 627,
+      "sampled_presence_rice": 655,
+      "sampled_presence_corn": 651,
+      "sampled_dominant_soybean": 487,
+      "sampled_dominant_rice": 54,
+      "sampled_dominant_corn": 227
+    },
+    {
+      "epoch": 26,
+      "learning_rate": 0.0004,
+      "train_loss": 0.766909,
+      "val_loss": 0.743022,
+      "val_overall_accuracy": 0.7873,
+      "val_mIoU": 0.6216,
+      "val_iou_background": 0.6198,
+      "val_iou_soybean": 0.7418,
+      "val_iou_rice": 0.5118,
+      "val_iou_corn": 0.611,
+      "sampled_presence_soybean": 635,
+      "sampled_presence_rice": 643,
+      "sampled_presence_corn": 679,
+      "sampled_dominant_soybean": 468,
+      "sampled_dominant_rice": 65,
+      "sampled_dominant_corn": 235
+    },
+    {
+      "epoch": 27,
+      "learning_rate": 0.0004,
+      "train_loss": 0.777642,
+      "val_loss": 0.774322,
+      "val_overall_accuracy": 0.7958,
+      "val_mIoU": 0.6351,
+      "val_iou_background": 0.632,
+      "val_iou_soybean": 0.7462,
+      "val_iou_rice": 0.5346,
+      "val_iou_corn": 0.6246,
+      "sampled_presence_soybean": 630,
+      "sampled_presence_rice": 636,
+      "sampled_presence_corn": 669,
+      "sampled_dominant_soybean": 470,
+      "sampled_dominant_rice": 73,
+      "sampled_dominant_corn": 225
+    },
+    {
+      "epoch": 28,
+      "learning_rate": 0.0004,
+      "train_loss": 0.792929,
+      "val_loss": 0.754607,
+      "val_overall_accuracy": 0.7968,
+      "val_mIoU": 0.6524,
+      "val_iou_background": 0.641,
+      "val_iou_soybean": 0.7217,
+      "val_iou_rice": 0.6129,
+      "val_iou_corn": 0.6226,
+      "sampled_presence_soybean": 641,
+      "sampled_presence_rice": 642,
+      "sampled_presence_corn": 648,
+      "sampled_dominant_soybean": 494,
+      "sampled_dominant_rice": 38,
+      "sampled_dominant_corn": 236
+    },
+    {
+      "epoch": 29,
+      "learning_rate": 0.0004,
+      "train_loss": 0.779937,
+      "val_loss": 0.752476,
+      "val_overall_accuracy": 0.7987,
+      "val_mIoU": 0.652,
+      "val_iou_background": 0.6179,
+      "val_iou_soybean": 0.7471,
+      "val_iou_rice": 0.5757,
+      "val_iou_corn": 0.6332,
+      "sampled_presence_soybean": 627,
+      "sampled_presence_rice": 645,
+      "sampled_presence_corn": 669,
+      "sampled_dominant_soybean": 486,
+      "sampled_dominant_rice": 52,
+      "sampled_dominant_corn": 230
+    },
+    {
+      "epoch": 30,
+      "learning_rate": 0.0004,
+      "train_loss": 0.735631,
+      "val_loss": 0.749957,
+      "val_overall_accuracy": 0.8034,
+      "val_mIoU": 0.65,
+      "val_iou_background": 0.6317,
+      "val_iou_soybean": 0.7603,
+      "val_iou_rice": 0.5467,
+      "val_iou_corn": 0.6432,
+      "sampled_presence_soybean": 623,
+      "sampled_presence_rice": 645,
+      "sampled_presence_corn": 656,
+      "sampled_dominant_soybean": 480,
+      "sampled_dominant_rice": 65,
+      "sampled_dominant_corn": 223
+    },
+    {
+      "epoch": 31,
+      "learning_rate": 0.0004,
+      "train_loss": 0.789228,
+      "val_loss": 0.751749,
+      "val_overall_accuracy": 0.7891,
+      "val_mIoU": 0.6202,
+      "val_iou_background": 0.6201,
+      "val_iou_soybean": 0.7523,
+      "val_iou_rice": 0.4844,
+      "val_iou_corn": 0.6238,
+      "sampled_presence_soybean": 631,
+      "sampled_presence_rice": 634,
+      "sampled_presence_corn": 659,
+      "sampled_dominant_soybean": 471,
+      "sampled_dominant_rice": 59,
+      "sampled_dominant_corn": 238
+    },
+    {
+      "epoch": 32,
+      "learning_rate": 0.0004,
+      "train_loss": 0.735215,
+      "val_loss": 0.704869,
+      "val_overall_accuracy": 0.8275,
+      "val_mIoU": 0.695,
+      "val_iou_background": 0.6474,
+      "val_iou_soybean": 0.7897,
+      "val_iou_rice": 0.6022,
+      "val_iou_corn": 0.6931,
+      "sampled_presence_soybean": 638,
+      "sampled_presence_rice": 626,
+      "sampled_presence_corn": 684,
+      "sampled_dominant_soybean": 475,
+      "sampled_dominant_rice": 36,
+      "sampled_dominant_corn": 257
+    },
+    {
+      "epoch": 33,
+      "learning_rate": 0.0004,
+      "train_loss": 0.770947,
+      "val_loss": 0.717679,
+      "val_overall_accuracy": 0.8077,
+      "val_mIoU": 0.6573,
+      "val_iou_background": 0.6425,
+      "val_iou_soybean": 0.7572,
+      "val_iou_rice": 0.5631,
+      "val_iou_corn": 0.6515,
+      "sampled_presence_soybean": 629,
+      "sampled_presence_rice": 640,
+      "sampled_presence_corn": 668,
+      "sampled_dominant_soybean": 457,
+      "sampled_dominant_rice": 61,
+      "sampled_dominant_corn": 250
+    },
+    {
+      "epoch": 34,
+      "learning_rate": 0.0004,
+      "train_loss": 0.744632,
+      "val_loss": 0.701603,
+      "val_overall_accuracy": 0.827,
+      "val_mIoU": 0.6841,
+      "val_iou_background": 0.6475,
+      "val_iou_soybean": 0.8028,
+      "val_iou_rice": 0.556,
+      "val_iou_corn": 0.6934,
+      "sampled_presence_soybean": 639,
+      "sampled_presence_rice": 651,
+      "sampled_presence_corn": 655,
+      "sampled_dominant_soybean": 487,
+      "sampled_dominant_rice": 57,
+      "sampled_dominant_corn": 224
+    },
+    {
+      "epoch": 35,
+      "learning_rate": 0.0004,
+      "train_loss": 0.760593,
+      "val_loss": 0.768991,
+      "val_overall_accuracy": 0.7948,
+      "val_mIoU": 0.6382,
+      "val_iou_background": 0.6374,
+      "val_iou_soybean": 0.7341,
+      "val_iou_rice": 0.5518,
+      "val_iou_corn": 0.6288,
+      "sampled_presence_soybean": 633,
+      "sampled_presence_rice": 620,
+      "sampled_presence_corn": 686,
+      "sampled_dominant_soybean": 483,
+      "sampled_dominant_rice": 52,
+      "sampled_dominant_corn": 233
+    },
+    {
+      "epoch": 36,
+      "learning_rate": 0.0004,
+      "train_loss": 0.738973,
+      "val_loss": 0.701042,
+      "val_overall_accuracy": 0.8214,
+      "val_mIoU": 0.6739,
+      "val_iou_background": 0.6444,
+      "val_iou_soybean": 0.796,
+      "val_iou_rice": 0.5484,
+      "val_iou_corn": 0.6774,
+      "sampled_presence_soybean": 627,
+      "sampled_presence_rice": 644,
+      "sampled_presence_corn": 660,
+      "sampled_dominant_soybean": 458,
+      "sampled_dominant_rice": 55,
+      "sampled_dominant_corn": 255
+    },
+    {
+      "epoch": 37,
+      "learning_rate": 0.0004,
+      "train_loss": 0.72649,
+      "val_loss": 0.690039,
+      "val_overall_accuracy": 0.8285,
+      "val_mIoU": 0.6908,
+      "val_iou_background": 0.649,
+      "val_iou_soybean": 0.8047,
+      "val_iou_rice": 0.5789,
+      "val_iou_corn": 0.689,
+      "sampled_presence_soybean": 621,
+      "sampled_presence_rice": 659,
+      "sampled_presence_corn": 659,
+      "sampled_dominant_soybean": 473,
+      "sampled_dominant_rice": 59,
+      "sampled_dominant_corn": 236
+    },
+    {
+      "epoch": 38,
+      "learning_rate": 0.0004,
+      "train_loss": 0.734283,
+      "val_loss": 0.736129,
+      "val_overall_accuracy": 0.8261,
+      "val_mIoU": 0.6935,
+      "val_iou_background": 0.6262,
+      "val_iou_soybean": 0.8018,
+      "val_iou_rice": 0.5857,
+      "val_iou_corn": 0.6929,
+      "sampled_presence_soybean": 625,
+      "sampled_presence_rice": 652,
+      "sampled_presence_corn": 675,
+      "sampled_dominant_soybean": 478,
+      "sampled_dominant_rice": 54,
+      "sampled_dominant_corn": 236
+    },
+    {
+      "epoch": 39,
+      "learning_rate": 0.0004,
+      "train_loss": 0.704175,
+      "val_loss": 0.7032,
+      "val_overall_accuracy": 0.8222,
+      "val_mIoU": 0.6765,
+      "val_iou_background": 0.6191,
+      "val_iou_soybean": 0.8109,
+      "val_iou_rice": 0.5113,
+      "val_iou_corn": 0.7075,
+      "sampled_presence_soybean": 648,
+      "sampled_presence_rice": 651,
+      "sampled_presence_corn": 661,
+      "sampled_dominant_soybean": 479,
+      "sampled_dominant_rice": 55,
+      "sampled_dominant_corn": 234
+    },
+    {
+      "epoch": 40,
+      "learning_rate": 0.0004,
+      "train_loss": 0.668044,
+      "val_loss": 0.699289,
+      "val_overall_accuracy": 0.8165,
+      "val_mIoU": 0.6585,
+      "val_iou_background": 0.6268,
+      "val_iou_soybean": 0.8159,
+      "val_iou_rice": 0.478,
+      "val_iou_corn": 0.6817,
+      "sampled_presence_soybean": 631,
+      "sampled_presence_rice": 653,
+      "sampled_presence_corn": 653,
+      "sampled_dominant_soybean": 487,
+      "sampled_dominant_rice": 49,
+      "sampled_dominant_corn": 232
+    },
+    {
+      "epoch": 41,
+      "learning_rate": 0.0004,
+      "train_loss": 0.686883,
+      "val_loss": 0.676734,
+      "val_overall_accuracy": 0.8338,
+      "val_mIoU": 0.7013,
+      "val_iou_background": 0.6451,
+      "val_iou_soybean": 0.8079,
+      "val_iou_rice": 0.5793,
+      "val_iou_corn": 0.7165,
+      "sampled_presence_soybean": 629,
+      "sampled_presence_rice": 632,
+      "sampled_presence_corn": 674,
+      "sampled_dominant_soybean": 469,
+      "sampled_dominant_rice": 48,
+      "sampled_dominant_corn": 251
+    },
+    {
+      "epoch": 42,
+      "learning_rate": 0.0004,
+      "train_loss": 0.700531,
+      "val_loss": 0.660488,
+      "val_overall_accuracy": 0.8384,
+      "val_mIoU": 0.708,
+      "val_iou_background": 0.6516,
+      "val_iou_soybean": 0.8203,
+      "val_iou_rice": 0.5854,
+      "val_iou_corn": 0.7182,
+      "sampled_presence_soybean": 627,
+      "sampled_presence_rice": 640,
+      "sampled_presence_corn": 669,
+      "sampled_dominant_soybean": 478,
+      "sampled_dominant_rice": 59,
+      "sampled_dominant_corn": 231
+    },
+    {
+      "epoch": 43,
+      "learning_rate": 0.0004,
+      "train_loss": 0.695649,
+      "val_loss": 0.667847,
+      "val_overall_accuracy": 0.8354,
+      "val_mIoU": 0.7015,
+      "val_iou_background": 0.6483,
+      "val_iou_soybean": 0.8183,
+      "val_iou_rice": 0.5706,
+      "val_iou_corn": 0.7155,
+      "sampled_presence_soybean": 625,
+      "sampled_presence_rice": 628,
+      "sampled_presence_corn": 659,
+      "sampled_dominant_soybean": 474,
+      "sampled_dominant_rice": 49,
+      "sampled_dominant_corn": 245
+    },
+    {
+      "epoch": 44,
+      "learning_rate": 0.0004,
+      "train_loss": 0.706363,
+      "val_loss": 0.688409,
+      "val_overall_accuracy": 0.8126,
+      "val_mIoU": 0.6685,
+      "val_iou_background": 0.5918,
+      "val_iou_soybean": 0.8112,
+      "val_iou_rice": 0.5173,
+      "val_iou_corn": 0.677,
+      "sampled_presence_soybean": 618,
+      "sampled_presence_rice": 633,
+      "sampled_presence_corn": 677,
+      "sampled_dominant_soybean": 467,
+      "sampled_dominant_rice": 65,
+      "sampled_dominant_corn": 236
+    },
+    {
+      "epoch": 45,
+      "learning_rate": 0.0004,
+      "train_loss": 0.694189,
+      "val_loss": 0.674944,
+      "val_overall_accuracy": 0.8305,
+      "val_mIoU": 0.6956,
+      "val_iou_background": 0.6389,
+      "val_iou_soybean": 0.814,
+      "val_iou_rice": 0.5718,
+      "val_iou_corn": 0.7009,
+      "sampled_presence_soybean": 631,
+      "sampled_presence_rice": 643,
+      "sampled_presence_corn": 681,
+      "sampled_dominant_soybean": 474,
+      "sampled_dominant_rice": 56,
+      "sampled_dominant_corn": 238
+    },
+    {
+      "epoch": 46,
+      "learning_rate": 0.0004,
+      "train_loss": 0.69872,
+      "val_loss": 0.733526,
+      "val_overall_accuracy": 0.8159,
+      "val_mIoU": 0.6443,
+      "val_iou_background": 0.6504,
+      "val_iou_soybean": 0.8246,
+      "val_iou_rice": 0.4527,
+      "val_iou_corn": 0.6556,
+      "sampled_presence_soybean": 631,
+      "sampled_presence_rice": 646,
+      "sampled_presence_corn": 678,
+      "sampled_dominant_soybean": 486,
+      "sampled_dominant_rice": 50,
+      "sampled_dominant_corn": 232
+    },
+    {
+      "epoch": 47,
+      "learning_rate": 0.0002,
+      "train_loss": 0.720901,
+      "val_loss": 0.762311,
+      "val_overall_accuracy": 0.8002,
+      "val_mIoU": 0.6275,
+      "val_iou_background": 0.6153,
+      "val_iou_soybean": 0.8128,
+      "val_iou_rice": 0.4312,
+      "val_iou_corn": 0.6385,
+      "sampled_presence_soybean": 635,
+      "sampled_presence_rice": 627,
+      "sampled_presence_corn": 655,
+      "sampled_dominant_soybean": 475,
+      "sampled_dominant_rice": 62,
+      "sampled_dominant_corn": 231
+    },
+    {
+      "epoch": 48,
+      "learning_rate": 0.0002,
+      "train_loss": 0.688235,
+      "val_loss": 0.667211,
+      "val_overall_accuracy": 0.8247,
+      "val_mIoU": 0.6798,
+      "val_iou_background": 0.6269,
+      "val_iou_soybean": 0.8223,
+      "val_iou_rice": 0.502,
+      "val_iou_corn": 0.715,
+      "sampled_presence_soybean": 620,
+      "sampled_presence_rice": 628,
+      "sampled_presence_corn": 672,
+      "sampled_dominant_soybean": 471,
+      "sampled_dominant_rice": 53,
+      "sampled_dominant_corn": 244
+    },
+    {
+      "epoch": 49,
+      "learning_rate": 0.0002,
+      "train_loss": 0.6692,
+      "val_loss": 0.656451,
+      "val_overall_accuracy": 0.8456,
+      "val_mIoU": 0.7246,
+      "val_iou_background": 0.6544,
+      "val_iou_soybean": 0.8224,
+      "val_iou_rice": 0.6234,
+      "val_iou_corn": 0.7279,
+      "sampled_presence_soybean": 615,
+      "sampled_presence_rice": 626,
+      "sampled_presence_corn": 673,
+      "sampled_dominant_soybean": 446,
+      "sampled_dominant_rice": 67,
+      "sampled_dominant_corn": 255
+    },
+    {
+      "epoch": 50,
+      "learning_rate": 0.0002,
+      "train_loss": 0.684983,
+      "val_loss": 0.642152,
+      "val_overall_accuracy": 0.8409,
+      "val_mIoU": 0.71,
+      "val_iou_background": 0.6416,
+      "val_iou_soybean": 0.8352,
+      "val_iou_rice": 0.5599,
+      "val_iou_corn": 0.7348,
+      "sampled_presence_soybean": 634,
+      "sampled_presence_rice": 638,
+      "sampled_presence_corn": 670,
+      "sampled_dominant_soybean": 489,
+      "sampled_dominant_rice": 49,
+      "sampled_dominant_corn": 230
+    },
+    {
+      "epoch": 51,
+      "learning_rate": 0.0002,
+      "train_loss": 0.680648,
+      "val_loss": 0.649,
+      "val_overall_accuracy": 0.8465,
+      "val_mIoU": 0.7251,
+      "val_iou_background": 0.6449,
+      "val_iou_soybean": 0.8373,
+      "val_iou_rice": 0.5986,
+      "val_iou_corn": 0.7392,
+      "sampled_presence_soybean": 644,
+      "sampled_presence_rice": 633,
+      "sampled_presence_corn": 669,
+      "sampled_dominant_soybean": 498,
+      "sampled_dominant_rice": 48,
+      "sampled_dominant_corn": 222
+    },
+    {
+      "epoch": 52,
+      "learning_rate": 0.0002,
+      "train_loss": 0.696728,
+      "val_loss": 0.650012,
+      "val_overall_accuracy": 0.8496,
+      "val_mIoU": 0.7359,
+      "val_iou_background": 0.6553,
+      "val_iou_soybean": 0.8304,
+      "val_iou_rice": 0.6331,
+      "val_iou_corn": 0.7443,
+      "sampled_presence_soybean": 645,
+      "sampled_presence_rice": 634,
+      "sampled_presence_corn": 674,
+      "sampled_dominant_soybean": 465,
+      "sampled_dominant_rice": 59,
+      "sampled_dominant_corn": 244
+    },
+    {
+      "epoch": 53,
+      "learning_rate": 0.0002,
+      "train_loss": 0.64418,
+      "val_loss": 0.650025,
+      "val_overall_accuracy": 0.8391,
+      "val_mIoU": 0.7029,
+      "val_iou_background": 0.6499,
+      "val_iou_soybean": 0.8302,
+      "val_iou_rice": 0.5625,
+      "val_iou_corn": 0.716,
+      "sampled_presence_soybean": 628,
+      "sampled_presence_rice": 642,
+      "sampled_presence_corn": 650,
+      "sampled_dominant_soybean": 471,
+      "sampled_dominant_rice": 62,
+      "sampled_dominant_corn": 235
+    },
+    {
+      "epoch": 54,
+      "learning_rate": 0.0002,
+      "train_loss": 0.675356,
+      "val_loss": 0.631677,
+      "val_overall_accuracy": 0.8503,
+      "val_mIoU": 0.7342,
+      "val_iou_background": 0.6498,
+      "val_iou_soybean": 0.8402,
+      "val_iou_rice": 0.6172,
+      "val_iou_corn": 0.7453,
+      "sampled_presence_soybean": 644,
+      "sampled_presence_rice": 653,
+      "sampled_presence_corn": 650,
+      "sampled_dominant_soybean": 470,
+      "sampled_dominant_rice": 55,
+      "sampled_dominant_corn": 243
+    },
+    {
+      "epoch": 55,
+      "learning_rate": 0.0002,
+      "train_loss": 0.650056,
+      "val_loss": 0.637089,
+      "val_overall_accuracy": 0.8429,
+      "val_mIoU": 0.7103,
+      "val_iou_background": 0.6571,
+      "val_iou_soybean": 0.8372,
+      "val_iou_rice": 0.5696,
+      "val_iou_corn": 0.7241,
+      "sampled_presence_soybean": 639,
+      "sampled_presence_rice": 638,
+      "sampled_presence_corn": 652,
+      "sampled_dominant_soybean": 488,
+      "sampled_dominant_rice": 58,
+      "sampled_dominant_corn": 222
+    },
+    {
+      "epoch": 56,
+      "learning_rate": 0.0002,
+      "train_loss": 0.651872,
+      "val_loss": 0.631025,
+      "val_overall_accuracy": 0.8463,
+      "val_mIoU": 0.723,
+      "val_iou_background": 0.6566,
+      "val_iou_soybean": 0.8334,
+      "val_iou_rice": 0.5959,
+      "val_iou_corn": 0.7397,
+      "sampled_presence_soybean": 628,
+      "sampled_presence_rice": 633,
+      "sampled_presence_corn": 659,
+      "sampled_dominant_soybean": 472,
+      "sampled_dominant_rice": 53,
+      "sampled_dominant_corn": 243
+    },
+    {
+      "epoch": 57,
+      "learning_rate": 0.0002,
+      "train_loss": 0.652912,
+      "val_loss": 0.633794,
+      "val_overall_accuracy": 0.8477,
+      "val_mIoU": 0.7218,
+      "val_iou_background": 0.6597,
+      "val_iou_soybean": 0.8373,
+      "val_iou_rice": 0.5885,
+      "val_iou_corn": 0.7395,
+      "sampled_presence_soybean": 624,
+      "sampled_presence_rice": 640,
+      "sampled_presence_corn": 672,
+      "sampled_dominant_soybean": 470,
+      "sampled_dominant_rice": 49,
+      "sampled_dominant_corn": 249
+    },
+    {
+      "epoch": 58,
+      "learning_rate": 0.0002,
+      "train_loss": 0.68669,
+      "val_loss": 0.650243,
+      "val_overall_accuracy": 0.8438,
+      "val_mIoU": 0.7121,
+      "val_iou_background": 0.662,
+      "val_iou_soybean": 0.8348,
+      "val_iou_rice": 0.585,
+      "val_iou_corn": 0.7164,
+      "sampled_presence_soybean": 639,
+      "sampled_presence_rice": 651,
+      "sampled_presence_corn": 661,
+      "sampled_dominant_soybean": 490,
+      "sampled_dominant_rice": 53,
+      "sampled_dominant_corn": 225
+    },
+    {
+      "epoch": 59,
+      "learning_rate": 0.0001,
+      "train_loss": 0.641924,
+      "val_loss": 0.641941,
+      "val_overall_accuracy": 0.8382,
+      "val_mIoU": 0.704,
+      "val_iou_background": 0.6532,
+      "val_iou_soybean": 0.8257,
+      "val_iou_rice": 0.5626,
+      "val_iou_corn": 0.7237,
+      "sampled_presence_soybean": 628,
+      "sampled_presence_rice": 652,
+      "sampled_presence_corn": 672,
+      "sampled_dominant_soybean": 470,
+      "sampled_dominant_rice": 55,
+      "sampled_dominant_corn": 243
+    },
+    {
+      "epoch": 60,
+      "learning_rate": 0.0001,
+      "train_loss": 0.610473,
+      "val_loss": 0.617411,
+      "val_overall_accuracy": 0.8492,
+      "val_mIoU": 0.7302,
+      "val_iou_background": 0.649,
+      "val_iou_soybean": 0.8423,
+      "val_iou_rice": 0.6039,
+      "val_iou_corn": 0.7445,
+      "sampled_presence_soybean": 641,
+      "sampled_presence_rice": 633,
+      "sampled_presence_corn": 649,
+      "sampled_dominant_soybean": 488,
+      "sampled_dominant_rice": 48,
+      "sampled_dominant_corn": 232
+    },
+    {
+      "epoch": 61,
+      "learning_rate": 0.0001,
+      "train_loss": 0.637523,
+      "val_loss": 0.623146,
+      "val_overall_accuracy": 0.8495,
+      "val_mIoU": 0.727,
+      "val_iou_background": 0.6558,
+      "val_iou_soybean": 0.8425,
+      "val_iou_rice": 0.5975,
+      "val_iou_corn": 0.7411,
+      "sampled_presence_soybean": 643,
+      "sampled_presence_rice": 646,
+      "sampled_presence_corn": 677,
+      "sampled_dominant_soybean": 486,
+      "sampled_dominant_rice": 60,
+      "sampled_dominant_corn": 222
+    },
+    {
+      "epoch": 62,
+      "learning_rate": 0.0001,
+      "train_loss": 0.639938,
+      "val_loss": 0.612047,
+      "val_overall_accuracy": 0.8533,
+      "val_mIoU": 0.7402,
+      "val_iou_background": 0.6596,
+      "val_iou_soybean": 0.8389,
+      "val_iou_rice": 0.629,
+      "val_iou_corn": 0.7527,
+      "sampled_presence_soybean": 630,
+      "sampled_presence_rice": 629,
+      "sampled_presence_corn": 670,
+      "sampled_dominant_soybean": 487,
+      "sampled_dominant_rice": 56,
+      "sampled_dominant_corn": 225
+    },
+    {
+      "epoch": 63,
+      "learning_rate": 0.0001,
+      "train_loss": 0.654034,
+      "val_loss": 0.615243,
+      "val_overall_accuracy": 0.8487,
+      "val_mIoU": 0.7287,
+      "val_iou_background": 0.6511,
+      "val_iou_soybean": 0.8404,
+      "val_iou_rice": 0.602,
+      "val_iou_corn": 0.7437,
+      "sampled_presence_soybean": 616,
+      "sampled_presence_rice": 625,
+      "sampled_presence_corn": 662,
+      "sampled_dominant_soybean": 471,
+      "sampled_dominant_rice": 64,
+      "sampled_dominant_corn": 233
+    },
+    {
+      "epoch": 64,
+      "learning_rate": 0.0001,
+      "train_loss": 0.67459,
+      "val_loss": 0.62345,
+      "val_overall_accuracy": 0.8485,
+      "val_mIoU": 0.7327,
+      "val_iou_background": 0.6531,
+      "val_iou_soybean": 0.8323,
+      "val_iou_rice": 0.6166,
+      "val_iou_corn": 0.7493,
+      "sampled_presence_soybean": 636,
+      "sampled_presence_rice": 629,
+      "sampled_presence_corn": 662,
+      "sampled_dominant_soybean": 488,
+      "sampled_dominant_rice": 58,
+      "sampled_dominant_corn": 222
+    },
+    {
+      "epoch": 65,
+      "learning_rate": 0.0001,
+      "train_loss": 0.641276,
+      "val_loss": 0.622621,
+      "val_overall_accuracy": 0.8486,
+      "val_mIoU": 0.7341,
+      "val_iou_background": 0.656,
+      "val_iou_soybean": 0.8299,
+      "val_iou_rice": 0.6244,
+      "val_iou_corn": 0.7481,
+      "sampled_presence_soybean": 614,
+      "sampled_presence_rice": 644,
+      "sampled_presence_corn": 675,
+      "sampled_dominant_soybean": 451,
+      "sampled_dominant_rice": 65,
+      "sampled_dominant_corn": 252
+    },
+    {
+      "epoch": 66,
+      "learning_rate": 0.0001,
+      "train_loss": 0.615897,
+      "val_loss": 0.61884,
+      "val_overall_accuracy": 0.8479,
+      "val_mIoU": 0.7247,
+      "val_iou_background": 0.6547,
+      "val_iou_soybean": 0.8403,
+      "val_iou_rice": 0.5917,
+      "val_iou_corn": 0.7421,
+      "sampled_presence_soybean": 626,
+      "sampled_presence_rice": 635,
+      "sampled_presence_corn": 646,
+      "sampled_dominant_soybean": 464,
+      "sampled_dominant_rice": 54,
+      "sampled_dominant_corn": 250
+    },
+    {
+      "epoch": 67,
+      "learning_rate": 5e-05,
+      "train_loss": 0.658431,
+      "val_loss": 0.610725,
+      "val_overall_accuracy": 0.8507,
+      "val_mIoU": 0.7325,
+      "val_iou_background": 0.6559,
+      "val_iou_soybean": 0.8402,
+      "val_iou_rice": 0.6055,
+      "val_iou_corn": 0.7519,
+      "sampled_presence_soybean": 624,
+      "sampled_presence_rice": 641,
+      "sampled_presence_corn": 653,
+      "sampled_dominant_soybean": 478,
+      "sampled_dominant_rice": 47,
+      "sampled_dominant_corn": 243
+    },
+    {
+      "epoch": 68,
+      "learning_rate": 5e-05,
+      "train_loss": 0.643297,
+      "val_loss": 0.622492,
+      "val_overall_accuracy": 0.8483,
+      "val_mIoU": 0.7217,
+      "val_iou_background": 0.6625,
+      "val_iou_soybean": 0.8394,
+      "val_iou_rice": 0.5856,
+      "val_iou_corn": 0.74,
+      "sampled_presence_soybean": 637,
+      "sampled_presence_rice": 641,
+      "sampled_presence_corn": 657,
+      "sampled_dominant_soybean": 490,
+      "sampled_dominant_rice": 50,
+      "sampled_dominant_corn": 228
+    },
+    {
+      "epoch": 69,
+      "learning_rate": 5e-05,
+      "train_loss": 0.640718,
+      "val_loss": 0.611948,
+      "val_overall_accuracy": 0.8526,
+      "val_mIoU": 0.7345,
+      "val_iou_background": 0.6605,
+      "val_iou_soybean": 0.8421,
+      "val_iou_rice": 0.6109,
+      "val_iou_corn": 0.7505,
+      "sampled_presence_soybean": 630,
+      "sampled_presence_rice": 631,
+      "sampled_presence_corn": 659,
+      "sampled_dominant_soybean": 475,
+      "sampled_dominant_rice": 61,
+      "sampled_dominant_corn": 232
+    },
+    {
+      "epoch": 70,
+      "learning_rate": 5e-05,
+      "train_loss": 0.65571,
+      "val_loss": 0.613041,
+      "val_overall_accuracy": 0.8531,
+      "val_mIoU": 0.7359,
+      "val_iou_background": 0.6612,
+      "val_iou_soybean": 0.8425,
+      "val_iou_rice": 0.6141,
+      "val_iou_corn": 0.751,
+      "sampled_presence_soybean": 620,
+      "sampled_presence_rice": 627,
+      "sampled_presence_corn": 657,
+      "sampled_dominant_soybean": 472,
+      "sampled_dominant_rice": 46,
+      "sampled_dominant_corn": 250
+    },
+    {
+      "epoch": 71,
+      "learning_rate": 5e-05,
+      "train_loss": 0.613898,
+      "val_loss": 0.610885,
+      "val_overall_accuracy": 0.8486,
+      "val_mIoU": 0.7254,
+      "val_iou_background": 0.6589,
+      "val_iou_soybean": 0.8387,
+      "val_iou_rice": 0.5943,
+      "val_iou_corn": 0.7431,
+      "sampled_presence_soybean": 624,
+      "sampled_presence_rice": 605,
+      "sampled_presence_corn": 655,
+      "sampled_dominant_soybean": 487,
+      "sampled_dominant_rice": 44,
+      "sampled_dominant_corn": 237
+    },
+    {
+      "epoch": 72,
+      "learning_rate": 2.5e-05,
+      "train_loss": 0.649015,
+      "val_loss": 0.609508,
+      "val_overall_accuracy": 0.8498,
+      "val_mIoU": 0.7324,
+      "val_iou_background": 0.6535,
+      "val_iou_soybean": 0.8395,
+      "val_iou_rice": 0.6099,
+      "val_iou_corn": 0.7476,
+      "sampled_presence_soybean": 609,
+      "sampled_presence_rice": 644,
+      "sampled_presence_corn": 669,
+      "sampled_dominant_soybean": 453,
+      "sampled_dominant_rice": 59,
+      "sampled_dominant_corn": 256
+    },
+    {
+      "epoch": 73,
+      "learning_rate": 2.5e-05,
+      "train_loss": 0.61628,
+      "val_loss": 0.609571,
+      "val_overall_accuracy": 0.8522,
+      "val_mIoU": 0.7332,
+      "val_iou_background": 0.6628,
+      "val_iou_soybean": 0.8413,
+      "val_iou_rice": 0.6115,
+      "val_iou_corn": 0.7469,
+      "sampled_presence_soybean": 630,
+      "sampled_presence_rice": 619,
+      "sampled_presence_corn": 665,
+      "sampled_dominant_soybean": 474,
+      "sampled_dominant_rice": 62,
+      "sampled_dominant_corn": 232
+    },
+    {
+      "epoch": 74,
+      "learning_rate": 2.5e-05,
+      "train_loss": 0.630019,
+      "val_loss": 0.603524,
+      "val_overall_accuracy": 0.851,
+      "val_mIoU": 0.7316,
+      "val_iou_background": 0.6602,
+      "val_iou_soybean": 0.8405,
+      "val_iou_rice": 0.6069,
+      "val_iou_corn": 0.7473,
+      "sampled_presence_soybean": 617,
+      "sampled_presence_rice": 634,
+      "sampled_presence_corn": 663,
+      "sampled_dominant_soybean": 460,
+      "sampled_dominant_rice": 66,
+      "sampled_dominant_corn": 242
+    },
+    {
+      "epoch": 75,
+      "learning_rate": 2.5e-05,
+      "train_loss": 0.589317,
+      "val_loss": 0.62864,
+      "val_overall_accuracy": 0.8404,
+      "val_mIoU": 0.7013,
+      "val_iou_background": 0.656,
+      "val_iou_soybean": 0.84,
+      "val_iou_rice": 0.542,
+      "val_iou_corn": 0.7217,
+      "sampled_presence_soybean": 622,
+      "sampled_presence_rice": 652,
+      "sampled_presence_corn": 659,
+      "sampled_dominant_soybean": 466,
+      "sampled_dominant_rice": 63,
+      "sampled_dominant_corn": 239
+    },
+    {
+      "epoch": 76,
+      "learning_rate": 2.5e-05,
+      "train_loss": 0.622918,
+      "val_loss": 0.610401,
+      "val_overall_accuracy": 0.8482,
+      "val_mIoU": 0.7226,
+      "val_iou_background": 0.6574,
+      "val_iou_soybean": 0.842,
+      "val_iou_rice": 0.5854,
+      "val_iou_corn": 0.7405,
+      "sampled_presence_soybean": 642,
+      "sampled_presence_rice": 632,
+      "sampled_presence_corn": 651,
+      "sampled_dominant_soybean": 493,
+      "sampled_dominant_rice": 53,
+      "sampled_dominant_corn": 222
+    },
+    {
+      "epoch": 77,
+      "learning_rate": 1.25e-05,
+      "train_loss": 0.625663,
+      "val_loss": 0.606348,
+      "val_overall_accuracy": 0.8503,
+      "val_mIoU": 0.7294,
+      "val_iou_background": 0.6603,
+      "val_iou_soybean": 0.8405,
+      "val_iou_rice": 0.6021,
+      "val_iou_corn": 0.7457,
+      "sampled_presence_soybean": 622,
+      "sampled_presence_rice": 651,
+      "sampled_presence_corn": 663,
+      "sampled_dominant_soybean": 477,
+      "sampled_dominant_rice": 52,
+      "sampled_dominant_corn": 239
+    },
+    {
+      "epoch": 78,
+      "learning_rate": 1.25e-05,
+      "train_loss": 0.643405,
+      "val_loss": 0.60513,
+      "val_overall_accuracy": 0.8522,
+      "val_mIoU": 0.7348,
+      "val_iou_background": 0.6607,
+      "val_iou_soybean": 0.8419,
+      "val_iou_rice": 0.6135,
+      "val_iou_corn": 0.7489,
+      "sampled_presence_soybean": 619,
+      "sampled_presence_rice": 646,
+      "sampled_presence_corn": 664,
+      "sampled_dominant_soybean": 460,
+      "sampled_dominant_rice": 57,
+      "sampled_dominant_corn": 251
+    }
+  ],
+  "best_epoch": 62,
+  "best_checkpoint_metric": "val_overall_accuracy",
+  "best_checkpoint_path": "D:\\智慧农业遥感分析平台_便携版\\backend\\results\\cropclassification\\youyi_high_accuracy\\training\\best_crop_unet.pt",
+  "best_validation": {
+    "overall_accuracy": 0.8533,
+    "mIoU": 0.7402,
+    "meanIoU_all": 0.7201,
+    "per_class": [
+      {
+        "class_id": 1,
+        "key": "soybean",
+        "label": "大豆",
+        "iou": 0.8389,
+        "precision": 0.9135,
+        "recall": 0.9113,
+        "f1": 0.9124
+      },
+      {
+        "class_id": 2,
+        "key": "rice",
+        "label": "水稻",
+        "iou": 0.629,
+        "precision": 0.695,
+        "recall": 0.8689,
+        "f1": 0.7723
+      },
+      {
+        "class_id": 3,
+        "key": "corn",
+        "label": "玉米",
+        "iou": 0.7527,
+        "precision": 0.8463,
+        "recall": 0.8719,
+        "f1": 0.8589
+      }
+    ],
+    "per_class_all": [
+      {
+        "class_id": 0,
+        "key": "background",
+        "label": "其他",
+        "iou": 0.6596,
+        "precision": 0.828,
+        "recall": 0.7643,
+        "f1": 0.7949
+      },
+      {
+        "class_id": 1,
+        "key": "soybean",
+        "label": "大豆",
+        "iou": 0.8389,
+        "precision": 0.9135,
+        "recall": 0.9113,
+        "f1": 0.9124
+      },
+      {
+        "class_id": 2,
+        "key": "rice",
+        "label": "水稻",
+        "iou": 0.629,
+        "precision": 0.695,
+        "recall": 0.8689,
+        "f1": 0.7723
+      },
+      {
+        "class_id": 3,
+        "key": "corn",
+        "label": "玉米",
+        "iou": 0.7527,
+        "precision": 0.8463,
+        "recall": 0.8719,
+        "f1": 0.8589
+      }
+    ],
+    "class_iou": {
+      "background": 0.6596,
+      "soybean": 0.8389,
+      "rice": 0.629,
+      "corn": 0.7527
+    },
+    "confusion_matrix": [
+      [
+        5645221,
+        660551,
+        386740,
+        693574
+      ],
+      [
+        732193,
+        8321622,
+        25657,
+        52075
+      ],
+      [
+        87307,
+        14607,
+        1476522,
+        120844
+      ],
+      [
+        353174,
+        112636,
+        235711,
+        4772830
+      ]
+    ],
+    "loss": 0.612047,
+    "samples": 1446
+  }
+}

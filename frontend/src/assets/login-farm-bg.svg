@@ -1,0 +1,134 @@
+<svg width="1600" height="900" viewBox="0 0 1600 900" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="430" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#E6F3FF"/>
+      <stop offset="0.52" stop-color="#C7DDF1"/>
+      <stop offset="1" stop-color="#D7E6C8"/>
+    </linearGradient>
+    <linearGradient id="fieldA" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#8AAE53"/>
+      <stop offset="1" stop-color="#5C7E2F"/>
+    </linearGradient>
+    <linearGradient id="fieldB" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#D0AF61"/>
+      <stop offset="1" stop-color="#A68843"/>
+    </linearGradient>
+    <linearGradient id="fieldC" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#90B858"/>
+      <stop offset="1" stop-color="#6E9242"/>
+    </linearGradient>
+    <linearGradient id="road" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#E3D8B6"/>
+      <stop offset="1" stop-color="#A49776"/>
+    </linearGradient>
+    <linearGradient id="overlayHeat" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#E54033"/>
+      <stop offset="0.25" stop-color="#E9A93D"/>
+      <stop offset="0.5" stop-color="#CFDB4F"/>
+      <stop offset="0.75" stop-color="#64C96E"/>
+      <stop offset="1" stop-color="#2FA2AA"/>
+    </linearGradient>
+    <filter id="softShadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="14" stdDeviation="18" flood-color="#2A4254" flood-opacity="0.28"/>
+    </filter>
+    <filter id="hudGlow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="0" stdDeviation="10" flood-color="#70D1FF" flood-opacity="0.45"/>
+    </filter>
+    <pattern id="cropLines" width="22" height="22" patternUnits="userSpaceOnUse">
+      <path d="M0 22L22 0" stroke="rgba(255,255,255,0.16)" stroke-width="1"/>
+    </pattern>
+    <pattern id="worldDots" width="10" height="10" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1.1" fill="#DDEEFF" fill-opacity="0.24"/>
+    </pattern>
+  </defs>
+
+  <rect width="1600" height="900" fill="url(#sky)"/>
+  <rect y="360" width="1600" height="540" fill="#C7D7A7"/>
+  <rect x="-40" y="332" width="1700" height="12" fill="#DDE9F3" fill-opacity="0.56"/>
+
+  <path d="M-40 920L440 350L760 350L300 920H-40Z" fill="url(#fieldA)"/>
+  <path d="M250 920L760 350L1040 350L620 920H250Z" fill="url(#fieldB)"/>
+  <path d="M570 920L1040 350L1360 350L900 920H570Z" fill="url(#fieldC)"/>
+  <path d="M930 920L1360 350L1660 350L1260 920H930Z" fill="url(#fieldB)"/>
+
+  <path d="M0 528L270 378H520L226 584L0 700V528Z" fill="#7AA147" fill-opacity="0.84"/>
+  <path d="M490 584L742 390H960L676 655L490 760V584Z" fill="#9BBC5C" fill-opacity="0.88"/>
+  <path d="M1028 582L1298 394H1528L1236 655L1028 772V582Z" fill="#7CA047" fill-opacity="0.9"/>
+
+  <path d="M198 920L804 350H836L248 920H198Z" fill="url(#road)" fill-opacity="0.52"/>
+  <path d="M1188 384L1510 560V588L1162 394L1188 384Z" fill="url(#road)" fill-opacity="0.58"/>
+  <path d="M570 728L1198 470L1214 492L590 744L570 728Z" fill="url(#road)" fill-opacity="0.7"/>
+
+  <g opacity="0.22">
+    <rect x="0" y="360" width="1600" height="540" fill="url(#cropLines)"/>
+  </g>
+
+  <g filter="url(#softShadow)">
+    <rect x="938" y="454" width="392" height="214" rx="22" fill="#F0F7D1" fill-opacity="0.2" stroke="#FFFFF2" stroke-width="4"/>
+    <rect x="1020" y="462" width="260" height="190" rx="18" fill="url(#overlayHeat)" fill-opacity="0.84" stroke="#FFFFF0" stroke-width="4"/>
+    <rect x="1180" y="430" width="240" height="148" rx="18" fill="#90DAFF" fill-opacity="0.18" stroke="#86D8FF" stroke-width="3" stroke-dasharray="8 8"/>
+    <path d="M1092 510L1230 510" stroke="#ECF6FF" stroke-width="6" stroke-linecap="round"/>
+    <path d="M1092 560L1230 560" stroke="#ECF6FF" stroke-width="6" stroke-linecap="round"/>
+    <path d="M1092 610L1230 610" stroke="#ECF6FF" stroke-width="6" stroke-linecap="round"/>
+    <path d="M1260 470L1394 470" stroke="#8BDBFF" stroke-width="5" stroke-linecap="round"/>
+    <path d="M1260 520L1394 520" stroke="#8BDBFF" stroke-width="5" stroke-linecap="round"/>
+  </g>
+
+  <g filter="url(#softShadow)">
+    <rect x="900" y="500" width="180" height="128" rx="14" fill="white"/>
+    <text x="922" y="542" fill="#101010" font-family="Arial, sans-serif" font-size="30" font-weight="700">Parcel ID: C21</text>
+    <text x="922" y="580" fill="#101010" font-family="Arial, sans-serif" font-size="26">Area: 14.5 Ha</text>
+    <text x="922" y="614" fill="#101010" font-family="Arial, sans-serif" font-size="26">Crop: Winter Wheat</text>
+  </g>
+
+  <g filter="url(#softShadow)">
+    <path d="M1244 292L1265 280L1288 292L1296 314L1282 330L1248 330L1236 314L1244 292Z" fill="#2A3540"/>
+    <rect x="1170" y="324" width="194" height="16" rx="8" fill="#36414C"/>
+    <rect x="1218" y="272" width="12" height="56" rx="6" fill="#202B34"/>
+    <rect x="1302" y="272" width="12" height="56" rx="6" fill="#202B34"/>
+    <path d="M1154 310L1242 270" stroke="#202B34" stroke-width="8" stroke-linecap="round"/>
+    <path d="M1300 270L1388 310" stroke="#202B34" stroke-width="8" stroke-linecap="round"/>
+    <path d="M1154 338L1242 378" stroke="#202B34" stroke-width="8" stroke-linecap="round"/>
+    <path d="M1300 378L1388 338" stroke="#202B34" stroke-width="8" stroke-linecap="round"/>
+    <path d="M1134 303L1178 323" stroke="#53606B" stroke-width="5" stroke-linecap="round"/>
+    <path d="M1364 323L1408 303" stroke="#53606B" stroke-width="5" stroke-linecap="round"/>
+    <path d="M1134 345L1178 325" stroke="#53606B" stroke-width="5" stroke-linecap="round"/>
+    <path d="M1364 325L1408 345" stroke="#53606B" stroke-width="5" stroke-linecap="round"/>
+    <path d="M1282 340L1186 458" stroke="#93D9FF" stroke-width="10" stroke-linecap="round" opacity="0.45"/>
+  </g>
+
+  <g opacity="0.86">
+    <rect x="1168" y="82" width="374" height="66" rx="18" fill="#FFFFFF" fill-opacity="0.14"/>
+    <circle cx="1214" cy="115" r="17" stroke="#F5FCFF" stroke-width="2"/>
+    <path d="M1214 100V131" stroke="#F5FCFF" stroke-width="2"/>
+    <path d="M1199 115H1229" stroke="#F5FCFF" stroke-width="2"/>
+    <text x="1250" y="125" fill="#F2FAFF" font-family="Arial, sans-serif" font-size="26" font-weight="600">Remote Sensing Monitoring Layer</text>
+  </g>
+
+  <g opacity="0.74">
+    <path d="M962 82L1000 44L1038 82L1016 82L1016 112L984 112L984 82L962 82Z" fill="#EDF8FF"/>
+    <path d="M1080 78C1128 86 1162 112 1178 162" stroke="#EEF9FF" stroke-width="2" stroke-opacity="0.6"/>
+    <path d="M1062 98C1102 112 1132 138 1146 176" stroke="#EEF9FF" stroke-width="2" stroke-opacity="0.45"/>
+    <path d="M1046 120C1084 138 1112 164 1122 196" stroke="#EEF9FF" stroke-width="2" stroke-opacity="0.3"/>
+  </g>
+
+  <g opacity="0.55">
+    <ellipse cx="1474" cy="124" rx="122" ry="58" fill="url(#worldDots)"/>
+  </g>
+
+  <g filter="url(#hudGlow)">
+    <text x="1230" y="352" fill="#F3FFFF" font-family="Arial, sans-serif" font-size="26" font-weight="700">Drones Inspection Path</text>
+    <text x="1234" y="768" fill="#F5FFF8" font-family="Arial, sans-serif" font-size="28" font-weight="700">NDVI Vegetation Index Heatmap</text>
+    <rect x="1232" y="786" width="246" height="20" rx="10" fill="url(#overlayHeat)"/>
+    <text x="1230" y="836" fill="#F3FFFF" font-family="Arial, sans-serif" font-size="24">NDVI: 0.2    0.3    0.4    0.5    0.6    0.7    0.8    0.9</text>
+  </g>
+
+  <g opacity="0.6">
+    <circle cx="634" cy="120" r="72" fill="white" fill-opacity="0.22"/>
+    <circle cx="634" cy="120" r="110" fill="white" fill-opacity="0.12"/>
+    <circle cx="1406" cy="110" r="4" fill="white"/>
+    <circle cx="1440" cy="90" r="6" fill="white" fill-opacity="0.72"/>
+    <circle cx="1488" cy="116" r="5" fill="white" fill-opacity="0.65"/>
+    <circle cx="1534" cy="84" r="4" fill="white" fill-opacity="0.82"/>
+  </g>
+</svg>

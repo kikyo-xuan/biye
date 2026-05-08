@@ -1,0 +1,58 @@
+{
+  "experiment_name": "data_pack_train",
+  "device": "cpu",
+  "optimizer": {
+    "name": "AdamW"
+  },
+  "epochs": 40,
+  "batch_size": 4,
+  "learning_rate": 0.0005,
+  "weight_decay": 0.0001,
+  "patch_size": 128,
+  "patch_stride": 64,
+  "epoch_samples": 384,
+  "sampler_strategy": "weighted",
+  "loss": {
+    "name": "dice_ce",
+    "include_background": false,
+    "softmax": true,
+    "lambda_dice": 1.0,
+    "lambda_ce": 1.0
+  },
+  "use_class_weights": true,
+  "scheduler": {
+    "name": "ReduceLROnPlateau",
+    "monitor": "val_mIoU",
+    "mode": "max",
+    "factor": 0.5,
+    "patience": 3,
+    "min_lr": 1e-05
+  },
+  "early_stopping": {
+    "patience": 8,
+    "min_delta": 0.0005
+  },
+  "augmentation": {
+    "enabled": true,
+    "horizontal_flip": true,
+    "vertical_flip": true,
+    "random_rotate_90": true,
+    "shift_scale_rotate": true,
+    "foreground_focus_crop": true,
+    "brightness_jitter": true,
+    "gaussian_noise": true,
+    "affine_probability": 0.45,
+    "max_rotate_degrees": 10.0,
+    "max_translate_ratio": 0.06,
+    "min_scale": 0.95,
+    "max_scale": 1.05,
+    "min_foreground_crop_scale": 0.82,
+    "brightness_limit": 0.06,
+    "noise_std": 0.01
+  },
+  "random_seed": 42,
+  "class_weight_clip_min": 0.25,
+  "class_weight_clip_max": 4.0,
+  "min_foreground_fraction": 0.02,
+  "min_valid_fraction": 0.02
+}
